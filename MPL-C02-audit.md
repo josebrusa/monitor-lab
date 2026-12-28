@@ -10,7 +10,7 @@ No puede montarse. C01 no ha cerrado la señal de entrada y no hay FPGA elegida.
 
 | ID | Clase | Hallazgo | Fuente | Impacto | Corrección |
 |---|---|---|---|---|---|
-| C2-1 | Error crítico | La entrada de C01 no tiene pinout, niveles ni frecuencia medidos | MPL-C01 | Un pin FPGA asignado ahora sería supuesto | Esperar C01-T2 a C01-T4 |
+| C2-1 | Error crítico | La entrada de C01 tiene línea base de contactos y no tiene niveles ni frecuencia medidos | MPL-C01 | Un pin FPGA asignado ahora sería supuesto | Esperar C01-T2 a C01-T4 |
 | C2-2 | Error crítico | UltranetReceiver no tiene licencia y mezcla a estéreo | API GitHub; Readme.md; plan maestro | Copiar ese HDL no está autorizado y además mezcla antes de extraer | Escribir extracción propia de 16 muestras |
 | C2-3 | Pendiente de documentación | MKR Vidor 4000 está en fin de vida | Página Arduino MKR Vidor 4000 | No sirve como compra de producción | Mantenerla como referencia |
 | C2-4 | Pendiente de documentación | No hay informe de recursos del decodificador | Prompt MPL-C02 | No se puede afirmar margen de lógica | Sintetizar cuando exista el formato medido |

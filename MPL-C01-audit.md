@@ -6,13 +6,13 @@ Revisión independiente del diseño conceptual de MPL-C01. No hay medida sobre u
 
 No puede montarse el frontal.
 
-Behringer confirma 16 canales, conector P-16 y, en la X32 Rack, ausencia de alimentación en ese conector. No publica pinout, niveles, frecuencia ni terminación. El mapa comunitario no cierra esas conexiones.
+Behringer confirma 16 canales, conector P-16 y, en la X32 Rack, ausencia de alimentación en ese conector. No publica pinout, niveles, frecuencia ni terminación. El mapa comunitario coincidente queda como línea base de diseño. No cierra el montaje.
 
 ## Hallazgos
 
 | ID | Clase | Hallazgo | Fuente | Impacto | Corrección |
 |---|---|---|---|---|---|
-| B1 | Error crítico | El pinout RJ45 no está confirmado por Behringer | Manual y página X32 Rack; guía P16 | Cablear el mapa comunitario puede unir datos y continua al receptor | Medir los ocho contactos antes de cualquier receptor |
+| B1 | Error crítico | El pinout RJ45 no está confirmado por Behringer | Manual y página X32 Rack; guía P16 | Conectar el receptor sin medir puede unir datos y continua a una entrada fuera de rango | Usar la línea base de D-C01-03. Medir los ocho contactos antes de conectar el receptor |
 | B2 | Error crítico | P16-I y P16-D declaran alimentación de bus; la X32 Rack declara que no la suministra | Guía P16; especificaciones X32 Rack | Un frontal pensado solo para X32 puede recibir continua de otra fuente | Medir continua siempre. No conectar P16-I ni P16-D en la primera medida |
 | B3 | Error crítico | UltranetReceiver no tiene licencia | API GitHub, `license: null` | Reutilizar código o PCB no está autorizado | Usarlo solo como pista. No copiar esquema ni firmware |
 | B4 | Error importante | El Readme propone llevar una sola línea Tx+ de cada grupo a un pin de la Vidor, y atribuye al P16-I un 74LVC245A sin fuente Behringer | Readme.md de UltranetReceiver | El plan maestro prohíbe GPIO directo y pide receptor diferencial | Mantener receptor diferencial después de la medida. No usar la observación del 74LVC245A como pinout |
@@ -24,4 +24,4 @@ Behringer confirma 16 canales, conector P-16 y, en la X32 Rack, ausencia de alim
 
 ## Qué no queda demostrado
 
-No hay captura de señal, ni confirmación de los dos grupos de ocho, ni consumo medido. C02 no puede fijar pines de entrada hasta cerrar B1 y B5.
+No hay captura de señal, ni confirmación medida de los dos grupos de ocho, ni consumo medido. C02 no puede fijar pines de entrada hasta cerrar B1 y B5.

@@ -46,7 +46,7 @@ El esquema `Schematic.pdf` del mismo repositorio, revisión del 8.11.2023, dibuj
 - receptor AM26LV32CD;
 - carga de 2,2 kohm entre +15V y GND.
 
-Ese esquema es del autor del repositorio. No es documentación Behringer. El pinout, los 15 V, la carga de presencia y el uso de ese magnetics quedan como hipótesis.
+Ese esquema es del autor del repositorio. No es documentación Behringer. El mapa de contactos coincide con otras fuentes comunitarias y queda como línea base de diseño en la sección 5. Los 15 V, la carga de presencia y el uso de ese magnetics siguen sin aprobarse.
 
 La conexión directa de una sola línea Tx+ a un pin de la MKR Vidor, que el Readme menciona, queda prohibida por el plan maestro.
 
@@ -84,21 +84,23 @@ Cirkit no forma parte de esta entrega. RJ45, receptor y FPGA se validan fuera de
 
 Mapa oficial Behringer: no publicado en las fuentes consultadas.
 
-Hipótesis comunitaria, no aprobada para cablear:
+Línea base de diseño, decisión D-C01-03. El receptor no se conecta hasta la medida de la sección 9:
 
-| Contacto RJ45 | Hipótesis UltranetReceiver | Estado |
+| Contacto RJ45 | Línea base | Estado |
 |---|---|---|
-| 1 | Ch1-8 TD+ | Pendiente de medida |
-| 2 | Ch1-8 TD- | Pendiente de medida |
-| 3 | Ch9-16 TD+ | Pendiente de medida |
-| 4 | +15 V en el esquema comunitario | Pendiente de medida. La X32 Rack declara no alimentar |
-| 5 | +15 V en el esquema comunitario | Pendiente de medida |
-| 6 | Ch9-16 TD- | Pendiente de medida |
-| 7 | GND | Pendiente de medida |
-| 8 | GND | Pendiente de medida |
-| Blindaje | COM unido a GND por 0 ohm en ese esquema | Pendiente de medida |
+| 1 | Ch1-8 TD+ | Línea base. Confirmar forma de onda |
+| 2 | Ch1-8 TD- | Línea base. Confirmar forma de onda |
+| 3 | Ch9-16 TD+ | Línea base. Confirmar forma de onda |
+| 4 | Alimentación de bus, 15 V en fuentes comunitarias | Medir continua. La X32 Rack declara no alimentar |
+| 5 | Alimentación de bus, 15 V en fuentes comunitarias | Medir continua. La X32 Rack declara no alimentar |
+| 6 | Ch9-16 TD- | Línea base. Confirmar forma de onda |
+| 7 | GND | Línea base. Medir continua |
+| 8 | GND | Línea base. Medir continua |
+| Blindaje | COM unido a GND por 0 ohm en el esquema comunitario | Pendiente de medida |
 
-Salida hacia C02, cuando la medida cierre el mapa:
+Fuentes comunitarias que coinciden en este mapa: respuesta de tuck1s en Reverse Engineering Stack Exchange, foro Blue Room, esquema de UltranetReceiver y tutorial de Chris.Dev.Blog. Una tabla que asigne canales 1-8 a los contactos 3 y 6, o 15 V a los contactos 7 y 8, no se usa.
+
+Salida hacia C02, sobre esta línea base:
 
 | Señal | Destino |
 |---|---|
@@ -167,7 +169,7 @@ No hay precios. No hay stock confirmado.
 |---|---|
 | C01-T1 | Fuente identificada |
 | C01-T2 | Mapa de continua de los ocho contactos medido |
-| C01-T3 | Pares de datos identificados por medida, no por el esquema comunitario |
+| C01-T3 | La medida confirma que los pares de datos de la línea base son los contactos 1/2 y 3/6 |
 | C01-T4 | Niveles dentro del receptor elegido, o receptor cambiado con hoja nueva |
 | C01-T5 | Dos flujos entregados a nivel FPGA, sin PHY Ethernet |
 | C01-T6 | Ninguna conexión a GPIO directo ni a Ethernet |
@@ -180,7 +182,7 @@ No montar el frontal definitivo. El útil de medida del apartado 9 tampoco se co
 
 ## 12. Pendientes
 
-- Pinout oficial o medida sobre la X32 Rack disponible.
+- Confirmar con medida la línea base de contactos sobre la X32 Rack disponible.
 - Confirmar si la unidad concreta de X32 Rack no presenta continua.
 - Elegir RJ45, ESD y receptor con hojas de la revisión comprada.
 - Frecuencia, niveles, terminación e impedancia.
@@ -194,4 +196,7 @@ No montar el frontal definitivo. El útil de medida del apartado 9 tampoco se co
 - Behringer, manual X32 Rack, copia consultada con la llamada 29 y las especificaciones P-16
 - Behringer, guía POWERPLAY P16-M/P16-I/P16-D V8.0: https://cdn-media.empowertribe.com/612a44d8b4d54f809c70e1f0bbd4d0f3/QSG_BE_0609-AAA_P16-Series_WW.pdf
 - UltranetReceiver, sin licencia: https://github.com/xn--nding-jua/UltranetReceiver
+- Reverse Engineering Stack Exchange, mapa comunitario: https://reverseengineering.stackexchange.com/questions/10860/how-do-i-work-out-the-ultranet-protocol
+- Blue Room, mapa comunitario: https://www.blue-room.org.uk/topic/67483-p16m-ethernet-power-problem/
+- Chris.Dev.Blog, receptor Ultranet: https://chrisdevblog.com/2025/11/10/tutorial-ultranet-receiver-with-arduino-mkr-vidor-4000/
 - TI, AM26LV32, SLLS202H: https://www.ti.com/lit/ds/symlink/am26lv32.pdf
