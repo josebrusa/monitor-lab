@@ -17,9 +17,9 @@ Software externo, fuera del esquema: Linux/ALSA, recepción RTP, mezcla 16 a est
 | Módulo de cálculo | Raspberry Pi | CM4002016 | 2 GB RAM, 16 GB eMMC, sin radio. Coincide con el candidato del plan maestro. |
 | Portadora de banco | Raspberry Pi | Compute Module 4 IO Board | Portadora oficial. El código de pedido de distribuidor SC0326 debe confirmarse en la etiqueta de la unidad recibida. |
 | DAC | Texas Instruments | PCM5102APW | TSSOP-20. Hoja SLAS859C, revisión C, mayo 2015. |
-| Portador DAC | Pendiente | Pendiente | Solo se acepta un portador con esquema, revisión y pinout de la unidad recibida, o una placa propia según la figura 33 de SLAS859C. |
+| Portador DAC | Placa propia | Figura 33 de SLAS859C | Decisión D-P01-03. El montaje espera a que esa placa exista y se compruebe. |
 
-No se adopta el módulo PCM5102 de ejemplo del documento RP-009699. Raspberry Pi indica que esas placas no se recomiendan para productos nuevos, el ejemplo alimenta VIN a 5 V y no identifica fabricante ni revisión. Tampoco se adopta PCM5102EVM-U: es una placa USB con TAS1020B y SRC4392, no un consumidor I2S directo del CM4. PCM5102 y PCM5102A no se tratan como el mismo pedido.
+No se adopta el módulo PCM5102 de ejemplo del documento RP-009699. Raspberry Pi indica que esas placas no se recomiendan para productos nuevos, el ejemplo alimenta VIN a 5 V y no identifica fabricante ni revisión. GY-PCM5102 y los módulos equivalentes tampoco se adoptan: no tienen fabricante ni revisión, y el esquema comunitario consultado alimenta los reguladores desde 5 V. HiFiBerry confirma que DAC+ usa PCM5122 y declara que no publica esquemas de sus placas. Tampoco se adopta PCM5102EVM-U: es una placa USB con TAS1020B y SRC4392, no un consumidor I2S directo del CM4. PCM5102 y PCM5102A no se tratan como el mismo pedido.
 
 Precio de lista del CM4002016 en el product brief de julio de 2026: 82,50 USD, sin impuestos. No es cotización, ni stock, ni precio en euros.
 
@@ -157,13 +157,13 @@ El DAC, alimentado desde 3,3 V, queda dentro del presupuesto de 600 mA. La corri
 | CM4 2 GB, 16 GB eMMC, sin radio | CM4002016 | 1 | Candidato documental |
 | CM4IO | Compute Module 4 IO Board | 1 | Candidato documental |
 | DAC | PCM5102APW | 1 | Referencia cerrada del chip |
-| Portador DAC con esquema y revisión | Pendiente | 1 | Bloquea el montaje |
+| Portador DAC, placa propia figura 33 | PCM5102APW y pasivos de SLAS859C | 1 | Decidido. Bloquea el montaje hasta construirla y comprobarla |
 | Fuente 12 V, punta 2,1 mm positiva | Pendiente de hoja de datos | 1 | Bloquea el montaje |
 | Latiguillo Ethernet | Cat5e o superior | 1 | Pendiente de compra |
 | Carga de línea >= 1 kohm por canal, preferible 10 kohm | Pendiente | 2 | Pendiente de compra |
 | Osciloscopio, multímetro, analizador o interfaz de línea | Pendiente | 1 juego | Pendiente de instrumento |
 
-Si el portador es una placa propia, los pasivos de la figura 33 forman parte de esa BOM: 10 µF y 0,1 µF en DVDD, AVDD y CPVDD; 0,1 µF en LDOO; 2,2 µF en CAPP-CPGND, CAPM-VNEG y VNEG-AGND; 470 ohm y 2,2 nF en cada salida. Esos valores salen de la figura 33 de SLAS859C.
+Los pasivos de la figura 33 forman parte de esa BOM: 10 µF y 0,1 µF en DVDD, AVDD y CPVDD; 0,1 µF en LDOO; 2,2 µF en CAPP-CPGND, CAPM-VNEG y VNEG-AGND; 470 ohm y 2,2 nF en cada salida. Esos valores salen de la figura 33 de SLAS859C.
 
 ## 9. Puntos de prueba
 
@@ -184,7 +184,7 @@ Si el portador es una placa propia, los pasivos de la figura 33 forman parte de 
 1. Trabajar sin alimentación. Confirmar CM4002016 y la revisión impresa de la CM4IO.
 2. Encajar el CM4 en la CM4IO. No montar HAT PoE, ni PCIe, ni el DAC todavía.
 3. Dejar R5 en la posición de 3,3 V.
-4. Verificar continuidad del portador DAC contra su propio esquema. Si el portador no tiene esquema de la revisión recibida, detenerse.
+4. Verificar continuidad de la placa de la figura 33 contra SLAS859C. Si no coincide, detenerse.
 5. Cablear solo las señales de la sección 5. SCK a masa. No usar 5 V.
 6. Unir masas. Cables I2S cortos. Separar salidas analógicas de BCK.
 7. Conectar la carga de línea. No conectar auriculares, amplificador ni jack de petaca.
@@ -201,7 +201,7 @@ Ninguna de estas pruebas se ha ejecutado.
 
 | ID | Prueba | Criterio de aceptación |
 |---|---|---|
-| T1 | Inspección sin tensión | Pinout del portador coincide con su esquema y con la sección 5 |
+| T1 | Inspección sin tensión | Pinout de la placa de la figura 33 coincide con SLAS859C y con la sección 5 |
 | T2 | 3,3 V en DVDD, AVDD y CPVDD | Dentro de 3,1 V a 3,46 V en DVDD y 3,0 V a 3,46 V en AVDD/CPVDD |
 | T3 | Ausencia de 5 V en entradas del DAC | Ningún pin de señal ni de alimentación del chip supera 3,9 V |
 | T4 | Relojes | LRCK = 48 kHz; BCK = 1,536 MHz o 3,072 MHz; SCK = 0 V |
@@ -214,11 +214,11 @@ Ninguna de estas pruebas se ha ejecutado.
 
 ## 12. Criterio de cierre del bloque
 
-P01 queda cerrado en banco solo cuando T1 a T9 tienen resultado medido, el portador DAC está identificado por fabricante y revisión, y la auditoría no deja errores críticos abiertos. P01 no autoriza auriculares, ni la etapa P02, ni la plataforma de producción.
+P01 queda cerrado en banco solo cuando T1 a T9 tienen resultado medido, la placa de la figura 33 está construida y comprobada, y la auditoría no deja errores críticos abiertos. P01 no autoriza auriculares, ni la etapa P02, ni la plataforma de producción.
 
 ## 13. Pendientes
 
-- Elegir y documentar el portador DAC, o fabricar el circuito de la figura 33, y reescribir el pinout del conector real.
+- Construir y comprobar el circuito de la figura 33, y documentar el pinout del conector real de esa placa.
 - Confirmar revisión de CM4 y CM4IO recibidas frente a las hojas usadas aquí.
 - Elegir fuente de 12 V con hoja de datos y medir corriente.
 - Medir BCK real bajo ALSA.
@@ -235,3 +235,6 @@ P01 queda cerrado en banco solo cuando T1 a T9 tienen resultado medido, el porta
 - Raspberry Pi, RP-009699, I2S: https://pip-assets.raspberrypi.com/categories/1259-audio-camera-and-display/documents/RP-009699-WP-1-Using%20the%20I2S%20peripherals%20on%20Raspberry%20Pi%20SBCs.pdf
 - Raspberry Pi firmware, overlay `i2s-dac`: https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README
 - TI, PCM5102A, SLAS859C: https://www.ti.com/lit/ds/symlink/pcm5102a.pdf
+- Esquema comunitario GY-PCM5102, no adoptado: https://macsbug.wordpress.com/wp-content/uploads/2021/02/pcm5102a_dac_schematic.pdf
+- HiFiBerry, DAC+ usa PCM5122: https://support.hifiberry.com/forum/c/hifiberry-dac/4531
+- HiFiBerry, no publica esquemas: https://www.hifiberry.com/docs/hardware/modifying-hifiberry-boards/

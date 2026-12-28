@@ -1,6 +1,6 @@
 # Auditoría MPL-P01
 
-Revisión independiente del diseño conceptual de MPL-P01. No hay esquema de portador DAC recibido, ni montaje, ni medición. Una tabla coherente no demuestra seguridad eléctrica.
+Revisión independiente del diseño conceptual de MPL-P01. La placa de la figura 33 está decidida y no está construida. No hay montaje ni medición. Una tabla coherente no demuestra seguridad eléctrica.
 
 Hojas usadas: CM4 RP-008168 release 4 (30/06/2026), CM4 product brief julio 2026, CM4IO RP-008172 build 2022-06-07, documentación Raspberry Pi del conector de 40 pines, RP-009699, README de overlays, PCM5102A SLAS859C revisión C.
 
@@ -8,7 +8,7 @@ Hojas usadas: CM4 RP-008168 release 4 (30/06/2026), CM4 product brief julio 2026
 
 No puede montarse todavía en banco.
 
-El CM4, la CM4IO y el PCM5102APW tienen pinout oficial suficiente para definir el contrato eléctrico. Falta el portador DAC con fabricante, revisión y esquema de la unidad que se vaya a cablear. Hasta cerrar ese extremo, cualquier unión HAT-módulo sería un pinout supuesto.
+El CM4, la CM4IO y el PCM5102APW tienen pinout oficial suficiente para definir el contrato eléctrico. El portador de banco queda decidido como placa propia de la figura 33. Esa placa no está construida. Hasta comprobarla, el montaje sigue bloqueado.
 
 No se libera fabricación. No se autorizan auriculares.
 
@@ -16,7 +16,7 @@ No se libera fabricación. No se autorizan auriculares.
 
 | ID | Clase | Hallazgo | Fuente | Impacto | Corrección |
 |---|---|---|---|---|---|
-| A1 | Error crítico | No hay portador DAC con referencia y esquema verificados. El ejemplo RP-009699 no identifica fabricante y alimenta VIN a 5 V. | RP-009699, sección Typical connections; prompt MPL-P01 | Un cableado copiado puede llevar 5 V o un pinout distinto al chip | Congelar un portador solo con esquema de su revisión, o montar el PCM5102APW según SLAS859C figura 33 |
+| A1 | Error crítico | La placa de la figura 33 está decidida y no está construida. Los módulos sin fabricante, incluido GY-PCM5102, no tienen revisión verificable. | SLAS859C figura 33; RP-009699; esquema comunitario GY-PCM5102 | Un módulo copiado puede llevar 5 V o un pinout distinto al chip | Construir el PCM5102APW según SLAS859C figura 33 y comprobar esa placa antes de cablear |
 | A2 | Error crítico | SCK no puede tomarse del CM4. Raspberry Pi declara que MCLK no está soportado. | RP-009699, tabla 1 | Si SCK queda flotante o mal cableado, el PLL de 3 hilos puede no arrancar | Unir SCK a DGND y comprobar 16 periodos de LRCK con BCK válido, SLAS859C 9.3.5.3 |
 | A3 | Error importante | La salida de línea es 2,1 V RMS. El plan de petaca apunta a 0,5 V RMS en baja impedancia después de atenuar. | SLAS859C; plan maestro, cadena analógica | Conectar esta salida a un amplificador de auriculares saltaría P02 | En P01 solo carga >= 1 kohm e instrumento |
 | A4 | Error importante | XSMT bajo silencia el DAC. Un pin flotante deja el mute indefinido. | SLAS859C, sección 9.3.3 | Silencio o arranque no repetible | En P01 unir XSMT a AVDD. P03 sustituirá ese puente |
@@ -32,7 +32,7 @@ No se libera fabricación. No se autorizan auriculares.
 
 ## Qué sí puede hacerse antes de montar
 
-Reunir CM4002016, CM4IO, PCM5102APW o un portador con esquema, fuente de 12 V documentada y cargas de línea. Reescribir la tabla del conector del portador. Repetir esta auditoría sobre esa tabla.
+Reunir CM4002016, CM4IO, PCM5102APW, los pasivos de la figura 33, fuente de 12 V documentada y cargas de línea. Documentar el conector de la placa construida. Repetir esta auditoría sobre esa tabla.
 
 ## Qué no queda demostrado
 

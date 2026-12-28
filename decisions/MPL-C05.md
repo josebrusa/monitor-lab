@@ -17,3 +17,7 @@ GS316 queda fuera por no ser gestionable. GS316EP y GS316EPP quedan fuera de est
 ## D-C05-04. Ultranet
 
 Ultranet no pasa por el switch Ethernet.
+
+## D-C05-05. Modelo de banco
+
+TP-Link SG2218 es el candidato de banco. La ficha declara 16 puertos RJ45 Gigabit, 2 SFP, gestión, IGMP snooping v1/v2/v3 e IGMP snooping querier. No declara PoE. El consumo máximo publicado es 12,3 W. No es compra cerrada hasta comprobar la unidad recibida. El aislamiento del puerto 14 sigue sin medirse.

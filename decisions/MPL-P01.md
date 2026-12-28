@@ -12,7 +12,7 @@ El candidato es CM4002016: 2 GB RAM, 16 GB eMMC, sin radio. El CM4 no queda apro
 
 ## D-P01-03. DAC
 
-La referencia del chip es PCM5102APW. El portador comercial no está elegido. No se copia el pinout del módulo de ejemplo de Raspberry Pi ni se usa PCM5102EVM-U como DAC I2S del CM4.
+La referencia del chip es PCM5102APW. El portador de banco es una placa propia según la figura 33 de SLAS859C. No se adopta GY-PCM5102 ni otro módulo sin fabricante y revisión: los esquemas comunitarios alimentan reguladores desde 5 V y no identifican la unidad. HiFiBerry confirma que DAC+ usa PCM5122 y declara que no publica esquemas de sus placas. No se copia el pinout del módulo de ejemplo de Raspberry Pi ni se usa PCM5102EVM-U como DAC I2S del CM4.
 
 ## D-P01-04. Reloj I2S
 
@@ -28,4 +28,4 @@ En P01, XSMT se une a AVDD. El mute físico queda para P03.
 
 ## D-P01-07. Montaje
 
-P01 no se monta hasta identificar el portador DAC con esquema y revisión de la unidad recibida, o construir el circuito de la figura 33 de SLAS859C. No hay auriculares en este bloque.
+P01 no se monta hasta construir y comprobar el circuito de la figura 33, con SCK a masa, alimentación a 3,3 V y salida solo a carga de línea. No hay auriculares en este bloque.

@@ -107,7 +107,7 @@ Ninguna prueba se ha ejecutado.
 
 ## 9. Montaje
 
-No montar. Falta el portador DAC de P01, el valor del atenuador y la protección P04. La EVM no se conecta a la salida de línea de P01.
+No montar. La placa DAC de P01 no está construida. Faltan el valor del atenuador y la protección P04. La EVM no se conecta a la salida de línea de P01.
 
 ## 10. Pendientes
 

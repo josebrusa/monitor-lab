@@ -13,9 +13,9 @@ En banco se admiten fuentes independientes, porque varios módulos siguen sin te
 | Bloque | Tensión | Consumo |
 |---|---|---|
 | Frontal C01 | Pendiente | Pendiente |
-| FPGA C02 | Pendiente de la placa | Pendiente |
+| FPGA C02 | 5 V de entrada publicada en DE10-Lite | Consumo del bitstream pendiente |
 | Procesador C04 | Pendiente | Pendiente |
-| Switch C05 | Pendiente del modelo | Pendiente |
+| Switch C05 | 100-240 V AC en SG2218 | Máximo publicado 12,3 W. Medida pendiente |
 | Punto de acceso | Pendiente | Pendiente |
 | Banco CM4, solo si se usa como generador | 12 V en CM4IO, P01 | Corriente de 12 V pendiente de medida |
 
@@ -58,3 +58,5 @@ No montar. En banco, cada fuente independiente necesita su propia hoja antes de 
 - Plan maestro, sección 3
 - Prompt MPL-C06
 - MPL-C01 a MPL-C05
+- Manual DE10-Lite, entrada de 5 V: https://mil.ufl.edu/3701/docs/DE10/DE10-Lite_User_Manual.pdf
+- TP-Link, SG2218, consumo máximo: https://static.tp-link.com/upload/product-overview/2026/202601/20260113/SG2218(UN)1.30_datasheet.pdf

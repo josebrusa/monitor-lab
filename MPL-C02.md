@@ -12,17 +12,17 @@ Queda fuera: mezcla estéreo, S/PDIF como salida de producto, sustitución de la
 
 | Criterio | MKR Vidor 4000 | DE10-Lite |
 |---|---|---|
-| Papel | Referencia del plan maestro | Candidata de comparación para banco |
+| Papel | Referencia del plan maestro | FPGA de banco |
 | FPGA | Intel Cyclone 10CL016 | MAX 10 10M50DAF484C7G |
 | Recursos publicados | 16K elementos lógicos, 504 kB RAM embebida, 56 multiplicadores 18x18 | 50K elementos lógicos, 1.638 Kbit memoria M9K, 144 multiplicadores 18x18, 4 PLL |
 | Memoria externa | 8 MB SDRAM, 2 MB flash QSPI | 64 MB SDRAM |
 | Reloj de placa | 48 MHz, hasta 200 MHz según la hoja Arduino | Dos relojes de 50 MHz |
 | E/S | 3,3 V | GPIO de expansión 3,3 V LVTTL, tabla 3-7 |
 | Programación | Quartus Prime, según Arduino | USB-Blaster en placa, Quartus |
-| Estado comercial | Arduino documenta la placa como End of Life | Altera lista 10M50DAF484C7G en producción. La placa Terasic no queda aprobada como compra |
+| Estado comercial | Arduino documenta la placa como End of Life | Altera lista la placa en producción. Referencia P0466 |
 | Encaje | Usada por UltranetReceiver. No obliga a elegirla | Más lógica y memoria para FIFO y depuración de banco |
 
-Ninguna de las dos es la FPGA de producción. El plan maestro dice que MKR Vidor 4000 es referencia, no compra aprobada. La DE10-Lite entra solo como comparación documental. No hay precio confirmado en esta entrega. El presupuesto del frontal y de la FPGA sigue pendiente.
+Ninguna de las dos es la FPGA de producción. El plan maestro dice que MKR Vidor 4000 es referencia, no compra aprobada. DE10-Lite queda elegida para el banco, decisión D-C02-03. Altera publica 140 USD en DigiKey para P0466. Ese dato no es cotización ni stock del pedido. El presupuesto del frontal sigue pendiente. La placa se alimenta a 5 V. El GPIO de señal es 3,3 V.
 
 La síntesis de recursos para este decodificador no se ha hecho. No se declara que 16K elementos basten o no basten.
 
@@ -71,8 +71,8 @@ UltranetReceiver tiene `license: null`. Su HDL, su mezclador a estéreo y su bit
 | Elemento | Estado |
 |---|---|
 | MKR Vidor 4000 | Referencia. I/O 3,3 V. Placa en fin de vida |
-| DE10-Lite | Comparación. Entrada 5 V. GPIO 3,3 V LVTTL. El pin de 5 V del conector no es una entrada de señal |
-| Consumo | Pendiente de la placa y del bitstream |
+| DE10-Lite | FPGA de banco. Entrada 5 V. GPIO 3,3 V LVTTL. El pin de 5 V del conector no es una entrada de señal |
+| Consumo | Pendiente del bitstream. La entrada de la DE10-Lite es 5 V |
 | Reloj externo | El de la placa elegida. Frecuencia Ultranet pendiente de C01 |
 | FIFO | Puede usar RAM embebida. Profundidad pendiente del presupuesto de latencia de 0,3 ms de FPGA, que es asignación orientativa, no medida |
 
@@ -100,12 +100,12 @@ Ninguna prueba se ha ejecutado.
 
 ## 9. Montaje
 
-No montar. C01 sigue abierto y no hay placa elegida.
+No montar. C01 sigue sin medida y la DE10-Lite no tiene pines asignados ni síntesis.
 
 ## 10. Pendientes
 
 - Medida de C01.
-- Síntesis de prueba en la placa que se autorice después.
+- Síntesis de prueba en la DE10-Lite, después de la medida de C01.
 - Profundidad de FIFO y pines de C03.
 - Consumo y herramienta de la revisión concreta.
 - Código propio. No reutilizar UltranetReceiver.
@@ -117,4 +117,5 @@ No montar. C01 sigue abierto y no hay placa elegida.
 - Terasic, DE10-Lite: https://www.terasic.com.tw/cgi-bin/page/archive.pl?CategoryNo=218&Language=English&No=1021
 - Manual DE10-Lite, tabla 3-7: https://www.mouser.com/datasheet/3/996/1/DE10_Lite_User_Manual.pdf
 - Altera, 10M50DAF484C7G: https://www.altera.com/products/fpga/max-10/series/10m50-f484/10M50DAF484C7G
+- Altera, DE10-Lite, estado de producción y P0466: https://www.altera.com/partners/offering/po-2853/max-10-device-family-de10-lite-board
 - Plan maestro, sección 3

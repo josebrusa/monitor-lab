@@ -8,7 +8,7 @@ Documentación de ingeniería del paquete MPL v2.0.
 - [MPL-P01-audit.md](MPL-P01-audit.md): auditoría de P01.
 - [MPL-C01.md](MPL-C01.md): frontal eléctrico Ultranet.
 - [MPL-C01-audit.md](MPL-C01-audit.md): auditoría de C01.
-- [MPL-C02.md](MPL-C02.md): FPGA candidata.
+- [MPL-C02.md](MPL-C02.md): FPGA de banco.
 - [MPL-C02-audit.md](MPL-C02-audit.md): auditoría de C02.
 - [MPL-C03.md](MPL-C03.md): enlace FPGA-host.
 - [MPL-C03-audit.md](MPL-C03-audit.md): auditoría de C03.
