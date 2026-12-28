@@ -8,7 +8,7 @@ El Core no puede montarse ni declararse completo. C01, C02, C03, C04, C05 y C06 
 
 | ID | Clase | Hallazgo | Fuente | Impacto | Corrección |
 |---|---|---|---|---|---|
-| C7-1 | Error crítico | Ultranet no tiene pinout medido | MPL-C01-audit | El frontal del rack no se puede cablear | Medir antes de integrar |
+| C7-1 | Error crítico | Ultranet tiene línea base comunitaria y no tiene medida sobre la fuente | MPL-C01-audit | El frontal del rack no se puede cablear | Medir antes de integrar |
 | C7-2 | Error crítico | FPGA, enlace, procesador y switch no están elegidos | Auditorías C02 a C05 | No hay interfaces cerradas | No dibujar el rack como si estuvieran cerradas |
 | C7-3 | Pendiente de documentación | 2U es una previsión | Plan maestro, sección 3 | Mecánica y térmica abiertas | Medir módulos reales antes del plano |
 | C7-4 | Verificado documentalmente | El orden separa Ultranet, doce Ethernet, servicio y punto de acceso | Plan maestro, sección 3 | Evita mezclar audio y control | Conservar esa separación |

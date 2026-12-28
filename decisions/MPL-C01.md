@@ -12,7 +12,7 @@ P16-I y P16-D sí declaran alimentación por el mismo cable CAT5. El frontal no 
 
 ## D-C01-03. Pinout
 
-Behringer no publica el pinout RJ45 en las páginas y manuales consultados. El mapa de pines del repositorio UltranetReceiver y de fuentes comunitarias queda como hipótesis de medida, no como conexión aprobada.
+Behringer no publica el pinout RJ45 en las páginas y manuales consultados. El mapa comunitario coincidente se adopta como línea base de diseño: contactos 1/2 canales 1-8, 3/6 canales 9-16, 4/5 alimentación de bus cuando la fuente la suministra, 7/8 GND. No es documentación Behringer. Una tabla que asigne otra función a esos contactos se descarta.
 
 ## D-C01-04. Separación de Ethernet
 
@@ -28,7 +28,7 @@ La recepción será diferencial, después del RJ45 y de la protección. AM26LV32
 
 ## D-C01-07. Montaje
 
-C01 no se monta hasta cerrar, con medida sobre la fuente real, pinout, pares, niveles, polaridad, frecuencia y presencia de continua. El útil de medida tampoco se construye en esta entrega.
+El esquema del frontal puede seguir la línea base de D-C01-03. El receptor no se conecta hasta medir, sobre la fuente real, continua en los ocho contactos, qué pares llevan la forma de onda, niveles, polaridad y frecuencia. La X32 Rack declara que su conector P-16 no suministra alimentación. Los 15 V comunitarios corresponden a fuentes que sí alimentan el bus. Llevar solo Tx+ a un GPIO sigue prohibido. El útil de medida no se construye en esta entrega.
 
 ## D-C01-08. Cable de la primera medida
 

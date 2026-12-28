@@ -28,7 +28,7 @@ Trasera prevista: Ultranet dedicado, 12 Ethernet bloqueables, Ethernet de servic
 
 | Interfaz | Estado |
 |---|---|
-| Ultranet | C01 abierto. Pinout sin medir |
+| Ultranet | C01 abierto. Línea base comunitaria adoptada. Medida pendiente |
 | FPGA | C02 sin placa elegida |
 | FPGA-host | C03 sin pines |
 | RTP | C04 con contrato, sin emisor implementado |
