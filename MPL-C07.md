@@ -29,15 +29,15 @@ Trasera prevista: Ultranet dedicado, 12 Ethernet bloqueables, Ethernet de servic
 | Interfaz | Estado |
 |---|---|
 | Ultranet | C01 abierto. Línea base comunitaria adoptada. Medida pendiente |
-| FPGA | C02 sin placa elegida |
+| FPGA | C02 con DE10-Lite de banco. Producción abierta |
 | FPGA-host | C03 sin pines |
 | RTP | C04 con contrato, sin emisor implementado |
-| Switch | C05 sin modelo |
+| Switch | C05 con SG2218 de banco. Unidad sin comprobar |
 | Alimentación | C06 sin consumos |
 
 ## 4. BOM
 
-No hay BOM consolidada de compra. FPGA, frontal, procesador y switch siguen pendientes. El presupuesto no cierra el coste del Core antes de resolver Ultranet.
+No hay BOM consolidada de compra. El frontal y el procesador siguen pendientes. DE10-Lite y SG2218 son candidatos de banco, no compras cerradas. El presupuesto no cierra el coste del Core antes de resolver Ultranet.
 
 ## 5. Validación
 
@@ -54,8 +54,9 @@ No montar el Core. No fabricar PCB. El prompt impide declarar el Core completo m
 ## 7. Pendientes críticos
 
 - Medida de Ultranet.
-- FPGA, enlace y procesador.
-- Switch sin PoE con IGMP.
+- Síntesis y pines de la DE10-Lite.
+- Enlace y procesador.
+- Comprobar SG2218 y el aislamiento del puerto 14.
 - Alimentación y térmica.
 - Doce puestos y estabilidad.
 

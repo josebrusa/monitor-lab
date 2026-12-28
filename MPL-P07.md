@@ -26,7 +26,7 @@ USB-C MÓVIL solo control futuro
 | Parte | Banco | Producto |
 |---|---|---|
 | Procesador | CM4002016 y CM4IO | No aprobado |
-| DAC | PCM5102APW, portador pendiente | Pendiente |
+| DAC | PCM5102APW, placa de la figura 33 sin construir | Pendiente |
 | Amplificador | TPA6132A2 candidato | Pendiente de medida |
 | Alimentación | 12 V en CM4IO | USB-C PWR, P05 abierto |
 | Protección | P03 y P04 conceptuales | Obligatoria antes de auriculares |

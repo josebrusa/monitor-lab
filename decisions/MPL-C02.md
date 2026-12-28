@@ -10,9 +10,9 @@ La FPGA permanece en la arquitectura. No se sustituye por microcontrolador.
 
 Sigue siendo la referencia del plan maestro. Arduino la documenta como End of Life. No es compra aprobada.
 
-## D-C02-03. Comparación
+## D-C02-03. FPGA de banco
 
-DE10-Lite se registra como comparación de banco por recursos y GPIO a 3,3 V. No es selección de producción.
+DE10-Lite, referencia Terasic P0466, es la FPGA de banco. Altera la lista en producción, el dispositivo es 10M50DAF484C7G y el GPIO de expansión es 3,3 V LVTTL. No es selección de producción. La herramienta publicada para esta placa es Quartus Prime 16.0.2. Los pines de C01 y C03 siguen sin asignar.
 
 ## D-C02-04. Extracción
 
