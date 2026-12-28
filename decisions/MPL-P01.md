@@ -1,0 +1,31 @@
+# Decisiones MPL-P01
+
+Fecha: 2026-12-28.
+
+## D-P01-01. Seguir la documentación
+
+Se desarrolla la arquitectura del paquete MPL v2.0. La petaca de banco usa CM4, CM4IO, Ethernet y PCM5102A. No se sustituye por ESP32 ni por Pico.
+
+## D-P01-02. Módulo de banco
+
+El candidato es CM4002016: 2 GB RAM, 16 GB eMMC, sin radio. El CM4 no queda aprobado como plataforma de producción.
+
+## D-P01-03. DAC
+
+La referencia del chip es PCM5102APW. El portador comercial no está elegido. No se copia el pinout del módulo de ejemplo de Raspberry Pi ni se usa PCM5102EVM-U como DAC I2S del CM4.
+
+## D-P01-04. Reloj I2S
+
+El CM4 genera BCK y LRCK. SCK del PCM5102A va a masa para el PLL de 3 hilos, porque Raspberry Pi no entrega MCLK.
+
+## D-P01-05. Alimentación del DAC
+
+DVDD, AVDD y CPVDD se alimentan a 3,3 V. No se usa 5 V en el DAC.
+
+## D-P01-06. Mute en este banco
+
+En P01, XSMT se une a AVDD. El mute físico queda para P03.
+
+## D-P01-07. Montaje
+
+P01 no se monta hasta identificar el portador DAC con esquema y revisión de la unidad recibida, o construir el circuito de la figura 33 de SLAS859C. No hay auriculares en este bloque.
